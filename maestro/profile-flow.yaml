@@ -1,0 +1,32 @@
+appId: com.jc_69.ShiftBuddy
+---
+- launchApp
+- runFlow: auth-flow.yaml
+
+# Navigate to profile
+- tapOn: "Profile"
+- assertVisible: "Profile"
+
+# View profile information
+- assertVisible: "Name"
+- assertVisible: "Email"
+
+# Edit profile
+- tapOn: "Edit Profile"
+- assertVisible: "Edit Profile"
+- clearText
+- inputText: "Updated Name"
+- tapOn: "Save"
+- assertVisible: "Profile updated"
+
+# Access settings
+- tapOn: "Settings"
+- assertVisible: "FAQ"
+- assertVisible: "Privacy Policy"
+- assertVisible: "Terms"
+
+# Test logout
+- tapOn: "Logout"
+- assertVisible: "Confirm Logout"
+- tapOn: "Yes"
+- assertVisible: "Login"

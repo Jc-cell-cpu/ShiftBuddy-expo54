@@ -1,0 +1,24 @@
+appId: com.jc_69.ShiftBuddy
+---
+- launchApp
+- runFlow: auth-flow.yaml
+
+# Open chat
+- assertVisible: "Chat"
+- tapOn: "Chat"
+- assertVisible: "Conversations"
+
+# Select conversation
+- tapOn:
+    point: "50%,30%"
+- assertVisible: "Messages"
+
+# Send message
+- tapOn: "Type message"
+- inputText: "Test message for E2E"
+- tapOn: "Send"
+- assertVisible: "Test message for E2E"
+
+# Go back to conversations
+- tapOn: "Back"
+- assertVisible: "Conversations"

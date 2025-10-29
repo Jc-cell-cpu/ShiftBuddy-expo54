@@ -1,0 +1,35 @@
+appId: com.jc_69.ShiftBuddy
+---
+# Basic app launch test
+- launchApp
+- assertVisible: "PLAN,"
+
+# Navigate from onboard to login
+- tapOn:
+    point: "90%,85%"  # Arrow button position
+- assertVisible: "Welcome to ShiftBuddy!"
+
+# Test email input
+- tapOn: "melpeters@gmail.com"
+- inputText: "kkjj52123@gmail.com"
+
+# Test password input and visibility toggle
+- tapOn: "••••••"
+- inputText: "123456789"
+- tapOn:
+    point: "95%,60%"  # Eye icon position (adjusted)
+- tapOn:
+    point: "95%,60%"  # Toggle back to hide
+
+# Close keyboard by tapping hide button (bottom-left corner)
+- tapOn:
+    point: "10%,99%"  # Position of hide keyboard button
+
+# Test slider button to login (swipe from left edge to 88% of button width)
+- swipe:
+    start: "11%,80%"   # Start from left edge of slider
+    end: "88%,75%"    # End at 88% threshold
+    duration: 1000
+
+# Should reach home page
+- assertVisible: "Home"

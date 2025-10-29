@@ -1,0 +1,30 @@
+appId: com.jc_69.ShiftBuddy
+---
+- launchApp
+- runFlow: booking-flow.yaml
+
+# Journey tracking steps
+- assertVisible: "Step 1"
+- assertVisible: "Upload Odometer"
+
+# Upload odometer photo
+- tapOn: "Upload Odometer"
+- tapOn: "Camera"
+- tapOn: "Capture"
+- tapOn: "Confirm"
+
+# Progress to next step
+- assertVisible: "Step 2"
+- tapOn: "Confirm Departure"
+
+# Arrive at destination
+- assertVisible: "Step 3"
+- tapOn: "Arrive at Destination"
+
+# Complete treatment
+- assertVisible: "Step 4"
+- tapOn: "Complete Treatment"
+
+# Journey completion
+- assertVisible: "Journey Completed"
+- assertVisible: "Rate Experience"

@@ -1,0 +1,30 @@
+appId: com.jc_69.ShiftBuddy
+---
+- launchApp
+- runFlow: booking-flow.yaml
+
+# Upload document
+- tapOn: "Upload Document"
+- assertVisible: "Document Type"
+- tapOn: "Medical Report"
+- tapOn: "Camera"
+- tapOn: "Capture"
+- tapOn: "Confirm"
+- assertVisible: "Document uploaded"
+
+# View documents
+- assertVisible: "Documents"
+- tapOn:
+    point: "50%,50%"
+
+# PDF viewer with biometric
+- assertVisible: "Biometric Required"
+- tapOn: "Use Biometric"
+- assertVisible: "PDF Viewer"
+
+# Create progress notes
+- tapOn: "Back"
+- tapOn: "Progress Notes"
+- inputText: "Patient responded well"
+- tapOn: "Save"
+- assertVisible: "Notes saved"

@@ -1,0 +1,27 @@
+appId: com.jc_69.ShiftBuddy
+---
+- launchApp
+- assertVisible: "ShiftBuddy"
+
+# Skip onboarding if present
+- runFlow:
+    when:
+      visible: "Get Started"
+    commands:
+      - tapOn: "Get Started"
+
+# Login flow
+- tapOn: "Login"
+- assertVisible: "Email"
+- inputText: "test@shiftbuddy.com"
+- tapOn: "Password"
+- inputText: "TestPassword123!"
+- tapOn: "Login"
+
+# OTP verification
+- assertVisible: "Enter OTP"
+- inputText: "123456"
+- tapOn: "Verify"
+
+# Should reach home screen
+- assertVisible: "Home"

@@ -1,0 +1,22 @@
+appId: com.jc_69.ShiftBuddy
+---
+- launchApp
+- runFlow: auth-flow.yaml
+
+# Navigate to calendar
+- tapOn: "Calendar"
+- assertVisible: "Calendar"
+
+# Select available slot
+- tapOn:
+    point: "50%,40%"
+- assertVisible: "Booking Details"
+
+# View booking information
+- assertVisible: "Patient Name"
+- assertVisible: "Location"
+- assertVisible: "Time"
+
+# Start journey
+- tapOn: "Start Journey"
+- assertVisible: "Journey"

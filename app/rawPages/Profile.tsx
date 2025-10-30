@@ -189,7 +189,7 @@ const ProfileScreen = () => {
         memberId: d?.carrierId || "",
         mobileNumber: d?.mobileNumber || null,
         additionalDetails: d?.additionalDetails || {},
-        vehicles: d?.vehicles || [],
+        vehicles: res?.data?.vehicles || [],
         totalShifts: res?.data?.totalShifts || 0,
         totalLeaves: res?.data?.totalLeaves || 0,
         availabilityStatus: d?.availabilityStatus || "",
@@ -641,11 +641,16 @@ const ProfileScreen = () => {
                   <Text style={styles.link}>Change Vehicle</Text>
                 </TouchableOpacity>
               </View>
-              {profileData.vehicles.length > 0 &&
-              profileData.vehicles[0].vehicleImage ? (
+              {profileData.vehicles?.length > 0 && profileData.vehicles[0]?.vehicleImage ? (
                 <Image
                   source={{ uri: profileData.vehicles[0].vehicleImage }}
-                  style={styles.vehicleImage}
+                  style={{
+                    width: 100,
+                    height: 60,
+                    borderRadius: 8,
+                    backgroundColor: '#f0f0f0'
+                  }}
+                  resizeMode="cover"
                 />
               ) : (
                 <Car width={100} height={50} />

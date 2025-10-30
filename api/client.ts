@@ -33,19 +33,29 @@ API.interceptors.response.use(
   },
   async (error) => {
     console.log("❌ Error:", error.message);
-    if (error.response) {
-      console.log("Status:", error.response.status);
-      console.log("Data:", error.response.data);
+    const originalRequest = error.config;
+    
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
       
-      // Handle 401 Unauthorized
-      if (error.response.status === 401) {
+      try {
+        console.log("🔄 Attempting token refresh...");
+        const newToken = await refreshAccessToken();
+        
+        if (newToken) {
+          originalRequest.headers.Authorization = `Bearer ${newToken}`;
+          return API(originalRequest);
+        }
+      } catch (refreshError) {
+        console.log("❌ Token refresh failed:", refreshError);
+        
         const { deleteTokens } = await import("@/utils/authUtils");
         const { router } = await import("expo-router");
         const { globalAlert } = await import("@/utils/globalAlert");
         
         globalAlert.showAlert(
-          "Unauthorized Access",
-          "Your session has expired. Please log in again.",
+          "Session Expired",
+          "Please log in again.",
           "error",
           async () => {
             await deleteTokens();
@@ -54,6 +64,7 @@ API.interceptors.response.use(
         );
       }
     }
+    
     return Promise.reject(error);
   }
 );
